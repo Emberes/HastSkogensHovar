@@ -1,0 +1,103 @@
+/* Nyheter och uppdateringar */
+
+.page.page--news {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: 2.5rem;
+}
+
+.page--news h1 {
+  font-size: 2.1rem;
+  margin-bottom: 1rem;
+  color: var(--green-dark);
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.news-card {
+  background-color: #ffffff;
+  border-radius: 0.9rem;
+  border: 1px solid #dfe9dc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.news-card__image {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 0.9rem 0.9rem 0 0;
+}
+
+.news-card__body {
+  padding: 1.25rem 1.5rem;
+}
+
+.news-card__date {
+  font-size: 0.85rem;
+}
+
+.news-card__title {
+  margin: 0.25rem 0 0.6rem;
+  font-size: 1.3rem;
+  color: var(--green-dark);
+  overflow-wrap: anywhere;
+}
+
+.news-card__text {
+  margin: 0 0 0.8rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.news-card__text:last-child {
+  margin-bottom: 0;
+}
+
+.news-card__text a {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .page--news h1 {
+    font-size: 1.8rem;
+  }
+
+  .news-card__body {
+    padding: 1rem 1.1rem;
+  }
+}
+
+/* Pennan ska inte ligga ovanpå datum och rubrik när inlägget saknar bild */
+.news-card .edit-pen + .news-card__body {
+  padding-right: 4rem;
+}
+
+/* Arkiv (syns bara i admin) */
+.news-archive {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #dfe9dc;
+}
+
+.news-archive > h2 {
+  margin-bottom: 0.4rem;
+}
+
+.news-card--archived {
+  background-color: #eef1ec;
+  border-style: dashed;
+}
+
+.news-card__body .news-card__archive {
+  display: block;
+  margin: 1rem 0 0;
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+}

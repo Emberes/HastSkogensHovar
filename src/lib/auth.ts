@@ -1,10 +1,12 @@
+import { useSyncExternalStore } from "react";
+
 // TEMPORARY login without a backend.
 //
-// This only hides the admin page from casual visitors. It is NOT real
-// security: everything in the browser (including the password hash below)
-// can be read by anyone. Do not put anything secret behind it. When the
-// backend exists, replace these functions with calls to it; the pages that
-// use them do not need to change.
+// This only hides the admin page and the edit pens from casual visitors. It
+// is NOT real security: everything in the browser (including the password
+// hash below) can be read by anyone. Do not put anything secret behind it.
+// When the backend (Supabase) exists, replace these functions with calls to
+// it; the pages that use them do not need to change.
 
 const STORAGE_KEY = "hh-admin";
 
@@ -23,6 +25,8 @@ async function sha256Hex(text: string): Promise<string> {
 
 // Fallback when sessionStorage is blocked (some private modes).
 let loggedInInMemory = false;
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
 
 export function isLoggedIn(): boolean {
   if (loggedInInMemory) return true;
@@ -43,6 +47,7 @@ export async function logIn(password: string): Promise<boolean> {
     } catch {
       // Storage blocked: the login lasts until the page reloads.
     }
+    notify();
   }
   return ok;
 }
@@ -54,4 +59,15 @@ export function logOut(): void {
   } catch {
     // ignore
   }
+  notify();
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+// True while Nelly is logged in; components re-render on login/logout.
+export function useIsAdmin(): boolean {
+  return useSyncExternalStore(subscribe, isLoggedIn, () => false);
 }

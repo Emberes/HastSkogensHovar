@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { PRICES } from "../data/prices";
+import { PriceEditor } from "../content/PriceEditor";
+import { usePrices } from "../content/drafts";
 
 export const PricePage: React.FC = () => {
+const prices = usePrices();
 const [isBookingPopupOpen, setIsBookingPopupOpen] = useState(false);
 const [selectedService, setSelectedService] = useState<string | null>(null);
 const firstPopupButtonRef = useRef<HTMLAnchorElement>(null);
@@ -141,8 +143,9 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(
         </p>
 
         <div className="price-list">
-          {PRICES.map((p) => (
+          {prices.map((p) => (
             <article className="price-card" key={p.id}>
+              <PriceEditor price={p} />
               <h2 className="price-card__title">{p.title}</h2>
               <p className="price-card__price">{p.price_text}</p>
               <p className="price-card__desc">{p.description}</p>
