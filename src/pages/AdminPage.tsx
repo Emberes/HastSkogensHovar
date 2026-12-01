@@ -11,7 +11,6 @@ export const AdminPage: React.FC = () => {
 
   return (
     <section className="page page--admin">
-      <meta name="robots" content="noindex, nofollow" />
       <h1>Admin</h1>
 
       <h2>Sidor på webbplatsen</h2>

@@ -9,6 +9,8 @@ import { VisitPage } from "./pages/VisitTempPage";
 import { NewsPage } from "./pages/NewsPage";
 import { LoginPage } from "./pages/LoginPage";
 import { AdminPage } from "./pages/AdminPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { Seo } from "./components/Seo";
 import { Footer } from "./components/layout/Footer";
 import { ROUTES, type RoutePath } from "./routes";
 import { AdminBar } from "./content/AdminBar";
@@ -37,6 +39,7 @@ function App() {
   return (
     <BrowserRouter>
     <div  className= "app">
+      <Seo />
       <AdminBar />
       <Navbar />
 
@@ -54,6 +57,7 @@ function App() {
             />
           ) : null
         )}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </main>
         <Footer />

@@ -26,8 +26,6 @@ export const LoginPage: React.FC = () => {
 
   return (
     <section className="page page--admin">
-      {/* Keep the page out of search engines. */}
-      <meta name="robots" content="noindex, nofollow" />
       <h1>Logga in</h1>
       {!isLoginConfigured ? (
         <p className="admin-message admin-message--error">

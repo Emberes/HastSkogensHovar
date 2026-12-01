@@ -7,10 +7,10 @@ export const AboutPage: React.FC = () => {
   return (
     <section className="page page--about">
          <h1>Om mig! </h1>
-          <h3>
+          <p className="about-page__lead">
         Hästskogens Hovar drivs av Nelly, som brinner för att hjälpa
         hästar att må bra från grunden. Genom sunda, välmående hovar.
-      </h3>
+      </p>
         <div className="about-page__image-wrapper">
           <img
             src={ownerAndHorses}

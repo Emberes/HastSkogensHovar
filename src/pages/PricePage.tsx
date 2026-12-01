@@ -137,7 +137,7 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(
     )}
 
          <section className="price-section">
-        <h1>Priser</h1>
+        <h2 className="price-section__title">Priser</h2>
         <p className="price-section__intro">
           Det här är ungefärliga priser. 
         </p>
@@ -146,7 +146,7 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(
           {prices.map((p) => (
             <article className="price-card" key={p.id}>
               <PriceEditor price={p} />
-              <h2 className="price-card__title">{p.title}</h2>
+              <h3 className="price-card__title">{p.title}</h3>
               <p className="price-card__price">{p.price_text}</p>
               <p className="price-card__desc">{p.description}</p>
               <button
