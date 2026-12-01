@@ -42,9 +42,9 @@
     display: inline-flex;      
   align-items: center;
   gap: 0.4rem;
+  min-height: 28px; /* tryckytan ska vara minst 24px */
   color: var(--green-dark);
   text-decoration: none;
-  margin: 0.1rem 0;
 }
 
 /* Nedersta raden: copyright till vänster, F-skatt till höger */
@@ -66,7 +66,6 @@
 .app__footer-social {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;            
 }
 
 .app__footer-social-link {
@@ -75,8 +74,8 @@
   gap: 0.4rem;
   font-size: 0.8rem;
   color: var(--green-dark);
+  min-height: 28px; /* tryckytan ska vara minst 24px */
   text-decoration: none;
-  /* margin: 0.1rem 0; */
 }
 
 .app__footer-social-icon {
@@ -96,6 +95,14 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+/* Pekskärm: större tryckytor */
+@media (pointer: coarse) {
+  .app__footer-contact-link,
+  .app__footer-social-link {
+    min-height: 44px;
+  }
 }
 
 @media (min-width: 640px) {
