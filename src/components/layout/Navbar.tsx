@@ -2,7 +2,7 @@
 import React from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useIsAdmin } from "../../lib/auth";
-import { ROUTES, type RoutePath } from "../../routes";
+import { ROUTES } from "../../routes";
 
 export const Navbar: React.FC = () => {
 
@@ -14,10 +14,6 @@ export const Navbar: React.FC = () => {
     const isAdmin = useIsAdmin();
     const { pathname } = useLocation();
     const inAdmin = isAdmin && (pathname === "/admin" || pathname.startsWith("/admin/"));
-    const linkTo = (path: RoutePath) => {
-      const route = ROUTES.find((r) => r.path === path);
-      return inAdmin && route && "adminPath" in route ? route.adminPath : path;
-    };
 
   return (
     <header className="site-header">
@@ -39,70 +35,18 @@ export const Navbar: React.FC = () => {
               : "app__nav-links"
           }
         >
-          <NavLink
-            to={linkTo("/")}
-            className={({ isActive }) =>
-              isActive
-                ? "app__nav-link app__nav-link--active"
-                : "app__nav-link"
-            }
-            onClick={closeMenu}
-
-          >
-            Startsida
-          </NavLink>
-
-          <NavLink
-            to={linkTo("/about")}
-            className={({ isActive }) =>
-              isActive
-                ? "app__nav-link app__nav-link--active"
-                : "app__nav-link"
-            }
-            onClick={closeMenu}
-
-          >
-            Om mig
-          </NavLink>
-
-          <NavLink
-            to={linkTo("/priser")}
-            className={({ isActive }) =>
-              isActive
-                ? "app__nav-link app__nav-link--active"
-                : "app__nav-link"
-            }
-            onClick={closeMenu}
-
-          >
-            Priser
-          </NavLink>
-
-          <NavLink
-            to={linkTo("/visit")}
-            className={({ isActive }) =>
-              isActive
-                ? "app__nav-link app__nav-link--active"
-                : "app__nav-link"
-            }
-            onClick={closeMenu}
-
-          >
-            Inför besöket
-          </NavLink>
-
-          <NavLink
-            to={linkTo("/nyheter")}
-            className={({ isActive }) =>
-              isActive
-                ? "app__nav-link app__nav-link--active"
-                : "app__nav-link"
-            }
-            onClick={closeMenu}
-
-          >
-            Nyheter
-          </NavLink>
+          {ROUTES.filter((r) => r.inMenu).map((r) => (
+            <NavLink
+              key={r.path}
+              to={inAdmin ? r.adminPath : r.path}
+              className={({ isActive }) =>
+                isActive ? "app__nav-link app__nav-link--active" : "app__nav-link"
+              }
+              onClick={closeMenu}
+            >
+              {"menuLabel" in r ? r.menuLabel : r.label}
+            </NavLink>
+          ))}
         </div>
       </nav>
     </header>

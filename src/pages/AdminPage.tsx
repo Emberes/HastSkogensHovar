@@ -14,7 +14,7 @@ export const AdminPage: React.FC = () => {
       <h1>Admin</h1>
 
       <h2>Sidor på webbplatsen</h2>
-      <p>Klicka på Priser för att ändra priserna, eller på Nyheter och uppdateringar för att skriva
+      <p>Klicka på Priser & bokning för att ändra priserna, eller på Nyheter och uppdateringar för att skriva
         inlägg.</p>
       <ul className="admin-card admin-routes">
         {ROUTES.map((r) => {

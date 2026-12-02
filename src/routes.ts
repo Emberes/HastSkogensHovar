@@ -3,7 +3,8 @@
 // are also shown at that address when Nelly is logged in; `editable` pages have
 // something to change there. Pages with a `description` (the text shown in search
 // results, at most about 155 characters) are indexed and listed in sitemap.xml;
-// the others get noindex.
+// the others get noindex. The menu shows the pages in this order, with
+// `menuLabel` when the label is too long.
 export const ROUTES = [
   {
     path: "/",
@@ -15,17 +16,8 @@ export const ROUTES = [
       "Lugn och lyhörd hovvård där din häst står. Hästskogens Hovar kommer ut till ditt stall och anpassar arbetet efter just din häst.",
   },
   {
-    path: "/about",
-    label: "Om mig",
-    inMenu: true,
-    adminPath: "/admin/about",
-    title: "Om mig | Hästskogens Hovar",
-    description:
-      "Lär känna Nelly bakom Hästskogens Hovar, som studerar till Hovformsspecialist på SANHCP och brinner för friska hovar och hästar som mår bra.",
-  },
-  {
     path: "/priser",
-    label: "Priser",
+    label: "Priser & bokning",
     inMenu: true,
     adminPath: "/admin/priser",
     editable: true,
@@ -45,12 +37,22 @@ export const ROUTES = [
   {
     path: "/nyheter",
     label: "Nyheter och uppdateringar",
+    menuLabel: "Nyheter",
     inMenu: true,
     adminPath: "/admin/nyheter",
     editable: true,
     title: "Nyheter och uppdateringar | Hästskogens Hovar",
     description:
       "Nyheter och uppdateringar från Hästskogens Hovar, med bilder och berättelser från arbetet med hästar och hovar.",
+  },
+  {
+    path: "/about",
+    label: "Om mig",
+    inMenu: true,
+    adminPath: "/admin/about",
+    title: "Om mig | Hästskogens Hovar",
+    description:
+      "Lär känna Nelly bakom Hästskogens Hovar, som studerar till Hovformsspecialist på SANHCP och brinner för friska hovar och hästar som mår bra.",
   },
   { path: "/login", label: "Logga in", inMenu: false, title: "Logga in | Hästskogens Hovar" },
   { path: "/admin", label: "Admin", inMenu: false, title: "Admin | Hästskogens Hovar" },
