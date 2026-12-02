@@ -1,8 +1,8 @@
 import React from "react";
 import { ArchiveButton, PostEditor } from "../content/PostEditor";
 import { Paragraphs } from "../content/RichText";
-import { PageImage } from "../components/PageImage";
-import { NEWS_PAGE_IMAGE } from "../data/pageImages";
+import { PageImageRow } from "../components/PageImage";
+import { NEWS_PAGE_IMAGES } from "../data/pageImages";
 import { usePosts, type Post } from "../content/drafts";
 import "../styles/newspage.css";
 
@@ -36,7 +36,7 @@ export const NewsPage: React.FC = () => {
         Här berättar jag om vad som händer i verksamheten, med bilder och tankar från
         arbetet med hästar och hovar.
       </p>
-      {NEWS_PAGE_IMAGE && <PageImage image={NEWS_PAGE_IMAGE} />}
+      {NEWS_PAGE_IMAGES.length > 0 && <PageImageRow images={NEWS_PAGE_IMAGES} />}
       <PostEditor />
 
       {visible.length === 0 ? (

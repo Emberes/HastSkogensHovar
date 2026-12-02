@@ -24,3 +24,28 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* Stående foton (PageImageRow): bredvid varandra, på mobil under varandra.
+   Formatet 3:4 är samma som mobilfotona, så de beskärs nästan inte alls.
+   Två klasser så att regeln vinner över 4:3 på mobil ovan. */
+.page-image-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 720px;
+  margin: 1.5rem auto 2rem;
+}
+
+.page-image.page-image--upright {
+  margin: 0;
+}
+
+.page-image .page-image__img--upright {
+  aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 600px) {
+  .page-image-row {
+    grid-template-columns: 1fr;
+  }
+}
