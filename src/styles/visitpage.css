@@ -18,11 +18,14 @@
   max-width: 650px;
 }
 
-/* Bred bild som på Om mig. Fotot är på höjden och Nelly och hästen står i
-   nedre delen, så bilden beskärs runt dem i stället för att krympas. */
+/* Liggande bild i samma stil som på Om mig. Fotot är på höjden och Nelly och
+   hästen står i nedre delen, så bilden beskärs runt dem. Filen har låg
+   upplösning, så den visas högst 720px bred för att inte bli pixlig; byt mot
+   originalet från mobilen och ta bort max-width för full bredd. */
 .visit-page__image-wrapper {
   width: 100%;
-  margin: 1.5rem 0 2rem;
+  max-width: 720px;
+  margin: 1.5rem auto 2rem;
   border-radius: 1.2rem;
   overflow: hidden;
   border: 1px solid #d4e3d2;
