@@ -18,28 +18,23 @@
   max-width: 650px;
 }
 
+/* Bred bild som på Om mig. Fotot är på höjden och Nelly och hästen står i
+   nedre delen, så bilden beskärs runt dem i stället för att krympas. */
 .visit-page__image-wrapper {
   width: 100%;
   margin: 1.5rem 0 2rem;
-  /* border-radius: 1.2rem; */
-  display: flex;
-  justify-content: center;
-  /* overflow: hidden; */
-  /* border: 1px solid #d4e3d2; */
-  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); */
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: 1px solid #d4e3d2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .visit-page__image {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 380px;
-  max-width: 310px;
-  aspect-ratio: 3 / 4; 
-  object-fit: contain;
-  border-radius: 1rem;
-  /* background-color: #000; */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  aspect-ratio: 16 / 9; /* lägre än så klipper öronen eller hovarna */
+  object-fit: cover;
+  object-position: 50% 80%;
 }
 
 .visit-page__section {
@@ -92,7 +87,7 @@
   }
 
   .visit-page__image {
-    max-height: 260px;
+    aspect-ratio: 4 / 3;
   }
 
   .visit-page__steps {
