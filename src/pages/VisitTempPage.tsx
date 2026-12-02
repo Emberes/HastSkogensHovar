@@ -1,5 +1,6 @@
 import React from "react";
 import horseOnField from "../assets/horse-nelly-field.png";
+import { PageImage } from "../components/PageImage";
 import "../styles/visitpage.css";
 
 export const VisitPage: React.FC = () => {
@@ -10,13 +11,13 @@ export const VisitPage: React.FC = () => {
         <p>
         Här hittar du all information du behöver inför ditt besök hos Hästskogens Hovar.
         </p>
-         <div className="visit-page__image-wrapper">
-          <img
-            src={horseOnField}
-            alt="Ägare Nelly med sin häst på en äng med skog i bakgrunden"
-            className="visit-page__image"
-          />
-        </div>
+        <PageImage
+          image={{
+            src: horseOnField,
+            alt: "Ägare Nelly med sin häst på en äng med skog i bakgrunden",
+            focus: "50% 80%", // Nelly och hästen står i bildens nedre del
+          }}
+        />
 
       <section className="visit-page__section">
       <h2>Så här går ett besök till</h2>

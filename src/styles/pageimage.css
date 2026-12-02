@@ -1,0 +1,26 @@
+/* Liggande bild under sidrubriken (PageImage), i samma stil som på Om mig.
+   Bilderna beskärs till ett fast format; `focus` väljer vilken del som syns.
+   Högst 720px bred, eftersom bilderna vi har nu har låg upplösning. Med
+   originalbilder från mobilen kan max-width tas bort för full bredd. */
+.page-image {
+  width: 100%;
+  max-width: 720px;
+  margin: 1.5rem auto 2rem;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: 1px solid #d4e3d2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.page-image__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .page-image__img {
+    aspect-ratio: 4 / 3;
+  }
+}

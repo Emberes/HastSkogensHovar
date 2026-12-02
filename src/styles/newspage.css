@@ -12,6 +12,11 @@
   color: var(--green-dark);
 }
 
+.news-page__intro {
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
 .news-list {
   display: flex;
   flex-direction: column;
